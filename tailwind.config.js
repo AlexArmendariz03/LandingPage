@@ -15,12 +15,28 @@ module.exports = {
           orange: "#f3992e",
           orangeSoft: "#ffc069",
         },
+        navy: {
+          DEFAULT: "#0A1530",
+          card: "#13224A",
+          line: "#1F2E52",
+          border: "#2A3D66",
+        },
+        paper: "#F4F3EE",
+        sand: "#E2E0D8",
+        sky: "#E8F0FE",
+        muted: "#4A5570",
+        fog: "#B9C6DF",
+        mist: "#9DB0D3",
         ink: {
           950: "#04060c",
           900: "#080d18",
           800: "#0e1526",
           700: "#141d34",
         },
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-inter)", "ui-sans-serif", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

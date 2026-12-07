@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AiOutlineWhatsApp } from "react-icons/ai";
 
-const whatsappHref =
+const WHATSAPP_HREF =
   "https://wa.me/5216141314603?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20de%20impermeabilizaci%C3%B3n.";
 
 export default function WhatsAppFab() {
@@ -21,21 +21,19 @@ export default function WhatsAppFab() {
   }, []);
 
   return (
-    <div
+    <a
+      href={WHATSAPP_HREF}
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      aria-label="Contactar por WhatsApp al +52 614 131 4603"
+      tabIndex={nearContact ? -1 : 0}
+      aria-hidden={nearContact}
       className={[
-        "fixed bottom-5 right-5 z-40 transition-opacity duration-300",
+        "fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1FAF5A] text-white shadow-lg shadow-black/25 ring-4 ring-white/70 transition duration-300 hover:scale-105",
         nearContact ? "pointer-events-none opacity-0" : "opacity-100",
       ].join(" ")}
     >
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-        aria-label="Contactar por WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-lg shadow-emerald-500/40 ring-1 ring-white/10 hover:scale-105 hover:shadow-emerald-500/55 transition"
-      >
-        <AiOutlineWhatsApp className="text-3xl" />
-      </a>
-    </div>
+      <AiOutlineWhatsApp className="text-3xl" />
+    </a>
   );
 }

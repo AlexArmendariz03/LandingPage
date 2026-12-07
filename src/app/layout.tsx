@@ -4,6 +4,15 @@ import "./globals.css";
 import Navbar from "@/app/components/navBar";
 import WhatsAppFab from "@/app/components/whatsAppFab";
 import Script from "next/script";
+import { Inter, Space_Grotesk } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 
 export const metadata: Metadata = {
@@ -65,8 +74,8 @@ const localBusinessJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="es">
-      <body className="text-white antialiased selection:bg-brand-blue/30">
+    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="font-sans text-white antialiased selection:bg-brand-blue/30">
         <Script
           id="local-business-jsonld"
           type="application/ld+json"
