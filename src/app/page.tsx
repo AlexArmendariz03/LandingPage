@@ -484,7 +484,6 @@ export default function LandingPage() {
                             <span className="flex flex-1 flex-col gap-0.5">
                                 <span className="text-[13px] text-muted">WhatsApp</span>
                                 <span className="text-lg font-bold">Solicita presupuesto</span>
-                                <span className="text-xs text-muted">{WHATSAPP_OPTION.label}</span>
                             </span>
                         </a>
                         <div className="grid gap-3 sm:grid-cols-2">
