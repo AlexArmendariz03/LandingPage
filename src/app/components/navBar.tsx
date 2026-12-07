@@ -28,30 +28,34 @@ export default function Navbar() {
   }, [isOpen]);
 
   return (
-    <nav className="sticky top-0 z-20 glass-panel !border-x-0 !border-t-0 !bg-ink-950/80">
-      <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
+    <nav className="sticky top-0 z-30 border-b border-navy-line bg-navy/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3.5 md:px-10">
         <Link href="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
-          <Image src="/brand/techo2.png" alt="Hernández Impermeabilizaciones" width={64} height={64} className="drop-shadow-[0_4px_12px_rgba(12,92,230,0.35)]" />
+          <Image
+            src="/brand/techo2.png"
+            alt="Hernández Impermeabilizaciones"
+            width={56}
+            height={38}
+            className="h-[38px] w-14 rounded-[10px] bg-white object-contain p-1"
+          />
           <div className="leading-tight">
-            <p className="text-white font-bold tracking-tight">Hernández</p>
-            <p className="text-[11px] uppercase tracking-wide text-brand-blueSoft/80">Impermeabilizaciones &amp; Poliuretano</p>
+            <p className="font-display text-lg font-bold text-white">Hernández</p>
+            <p className="text-[11px] uppercase tracking-[0.08em] text-[#9DB8E8]">Impermeabilizaciones &amp; Poliuretano</p>
           </div>
         </Link>
 
-        <div className="hidden md:flex items-center gap-1 text-sm font-semibold text-white/70">
+        <div className="hidden items-center gap-8 text-sm font-semibold text-fog lg:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="group relative px-3 py-2 transition hover:text-white"
-            >
+            <a key={link.href} href={link.href} className="transition hover:text-white">
               {link.label}
-              <span className="absolute inset-x-3 -bottom-0.5 h-px scale-x-0 bg-gradient-to-r from-brand-blueSoft to-brand-orange transition-transform duration-300 group-hover:scale-x-100" />
             </a>
           ))}
         </div>
 
-        <a href="#contacto" className="btn-primary hidden md:inline-flex !px-4 !py-2 !text-sm">
+        <a
+          href="#contacto"
+          className="hidden min-h-[44px] items-center rounded-full bg-brand-orange px-5 text-sm font-bold text-navy transition hover:brightness-105 lg:inline-flex"
+        >
           Cotiza ahora
         </a>
 
@@ -60,20 +64,20 @@ export default function Navbar() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-          className="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white/90 hover:bg-white/10 transition md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-border text-white transition hover:bg-white/10 lg:hidden"
         >
-          {isOpen ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
+          {isOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
         </button>
       </div>
 
       {isOpen && (
-        <div className="border-t border-white/10 bg-ink-950/95 px-6 py-4 space-y-1 md:hidden">
+        <div className="space-y-1 border-t border-navy-line bg-navy px-5 py-4 lg:hidden">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-white/80 hover:bg-white/5 hover:text-white transition"
+              className="block rounded-xl px-3 py-3 text-base font-semibold text-fog transition hover:bg-white/5 hover:text-white"
             >
               {link.label}
             </a>
@@ -81,7 +85,7 @@ export default function Navbar() {
           <a
             href="#contacto"
             onClick={() => setIsOpen(false)}
-            className="btn-primary mt-2 w-full"
+            className="mt-2 flex min-h-[48px] w-full items-center justify-center rounded-full bg-brand-orange font-bold text-navy"
           >
             Cotiza ahora
           </a>
