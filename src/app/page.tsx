@@ -4,101 +4,93 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
+    FaCheck,
     FaCheckCircle,
-    FaClipboardCheck,
     FaExpand,
-    FaLeaf,
-    FaPhoneAlt,
-    FaPaintRoller,
-    FaRulerCombined,
     FaLayerGroup,
+    FaLeaf,
+    FaPaintRoller,
+    FaPhoneAlt,
+    FaRulerCombined,
     FaShieldAlt,
     FaTimes,
     FaTint,
     FaTools,
 } from "react-icons/fa";
 import { MdRoofing } from "react-icons/md";
-import { HeroCarousel } from "@/app/components/heroCarrusel";
 import { AiFillGoogleSquare, AiOutlineFacebook, AiOutlineWhatsApp } from "react-icons/ai";
 
 // AOS
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+const WHATSAPP_OPTION = {
+    label: "+52 614 131 4603",
+    href: "https://wa.me/5216141314603?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20de%20impermeabilizaci%C3%B3n.",
+};
+
 const valuePoints = [
     {
         title: "Durabilidad garantizada",
         detail:
             "Recubrimientos de alta resistencia a humedad, rayos UV y abrasión para prolongar la vida útil de cubiertas y superficies expuestas.",
-        icon: <FaShieldAlt className="text-[#0c5ce6] text-xl" />,
+        icon: FaShieldAlt,
     },
     {
         title: "Aplicación limpia y rápida",
         detail:
             "Aplicación técnica con equipo especializado para lograr acabados uniformes, seguros y con menor desperdicio de material.",
-        icon: <FaTools className="text-[#f3992e] text-xl" />,
-    },
-    {
-        detail: "Elimina gastos innecesarios al detener filtraciones de forma definitiva.",
-        icon: <FaClipboardCheck className="text-[#f3992e] text-xl" />,
-    },
-    {
-        detail: "Ahorra energía con un mejor aislamiento térmico en tus espacios.",
-        icon: <FaClipboardCheck className="text-[#f3992e] text-xl" />,
-    },
-    {
-        detail: "Evita pérdidas y paros operativos causados por humedad.",
-        icon: <FaClipboardCheck className="text-[#f3992e] text-xl" />,
-    },
-    {
-        detail: "Trabajo con mano de obra garantizada por escrito.",
-        icon: <FaClipboardCheck className="text-[#f3992e] text-xl" />,
+        icon: FaTools,
     },
 ];
 
+const benefits = [
+    "Elimina gastos innecesarios al detener filtraciones de forma definitiva.",
+    "Ahorra energía con un mejor aislamiento térmico en tus espacios.",
+    "Evita pérdidas y paros operativos causados por humedad.",
+    "Trabajo con mano de obra garantizada por escrito.",
+];
+
+const featuredService = {
+    title: "Poliuretano",
+    detail:
+        "Aislamiento y sellado continuo para controlar filtraciones y mejorar el confort térmico. Recomendadas para naves industriales, casa habitación, locales comerciales, negocios y cuartos fríos. Material recomendado para techos, paredes y pisos con superficies planas o curvas.",
+};
+
 const services = [
-    {
-        title: "Poliuretano",
-        detail:
-            "Aislamiento y sellado continuo para controlar filtraciones y mejorar el confort térmico. Recomendadas para naves industriales, casa habitación, locales comerciales, negocios y cuartos fríos. Material recomendado para techos, paredes y pisos con superficies planas o curvas.",
-        icon: <FaTools className="text-[#f3992e] text-xl" />,
-    },
     {
         title: "Papel prefabricado",
         detail:
             "Sistema de instalación eficiente de grosor controlado que brinda impermeabilidad confiable, duradera  y de menor mantenimiento en superficies lisas.",
-        icon: <FaLayerGroup className="text-[#f3992e] text-xl" />,
+        icon: FaLayerGroup,
     },
     {
         title: "Aplicación de chapopote",
         detail:
             "Impermeabilización asfáltica de alta adherencia para proteger contra humedad y lluvia. Ideal para superficies lisas.",
-        icon: <FaTint className="text-[#f3992e] text-xl" />,
+        icon: FaTint,
     },
     {
         title: "Pintura elastomérica con malla reforzada",
         detail:
             "Sistema de aplicación de pintura elastomérica con malla reforzada ideal para superficies lisas o curvas",
-        icon: <FaPaintRoller className="text-[#f3992e] text-xl" />,
+        icon: FaPaintRoller,
     },
     {
         title: "Mantenimiento preventivo",
         detail:
             "Aplicación de pintura elastomérica para prevenir daños en materiales aplicados como poliuretano, papel prefabricado y chapopote. Recomendado para techos, paredes y pisos con superficies lisas y curvas.",
-        icon: <MdRoofing className="text-[#f3992e] text-xl" />,
-    },
-    {
-        title: "Nivelación de techos y lagunas",
-        detail:
-            "Nivelación de superficies con problemas de caída y encharcamientos. Recomendado para techos de loza y madera.",
-        icon: <FaRulerCombined className="text-[#f3992e] text-xl" />,
+        icon: MdRoofing,
     },
 ];
 
-const whatsappOptions = [
-    { label: "+52 614 746 4430", href: "https://wa.me/5216147464430?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20de%20impermeabilizaci%C3%B3n." },
-    { label: "+52 614 131 4603", href: "https://wa.me/5216141314603?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20de%20impermeabilizaci%C3%B3n." },
-];
+const lastService = {
+    title: "Nivelación de techos y lagunas",
+    detail:
+        "Nivelación de superficies con problemas de caída y encharcamientos. Recomendado para techos de loza y madera.",
+};
+
+const tickerItems = [featuredService.title, ...services.map((s) => s.title), lastService.title];
 
 const steps = [
     "Diagnóstico técnico para identificar filtraciones, humedad y puntos críticos.",
@@ -109,61 +101,47 @@ const steps = [
     "Entrega final con garantía por escrito y liquidación del presupuesto.",
 ];
 
-const valueSection = [
-    {
-        title: "Cotización técnica clara",
-        detail:
-            "Recibes una propuesta clara con alcance, materiales recomendados, tiempos estimados y garantía para decidir con confianza.",
-    },
-    {
-        title: "Acompañamiento de principio a fin",
-        detail:
-            "Te acompañamos antes, durante y después de la aplicación para asegurar que el sistema se ejecute como fue planeado.",
-    },
-    {
-        title: "Enfoque en ahorro y durabilidad",
-        detail:
-            "Nos enfocamos en reducir filtraciones, bajar costos de mantenimiento y extender la vida útil de la cubierta.",
-    },
-];
-
-
 const projectGallery = [
     {
         src: "/trabajos/galeriaPoluretano.jpeg",
         alt: "Aplicación profesional de impermeabilizante en techo",
         label: "Poliuretano",
+        className: "sm:col-span-2 h-72 md:h-[400px]",
     },
     {
         src: "/trabajos/galeriaPapel.jpeg",
         alt: "Aplicación de recubrimiento en bodega industrial",
         label: "Papel prefabricado",
+        className: "h-72 md:h-[400px]",
     },
     {
         src: "/trabajos/galeriaChapopote.jpeg",
         alt: "Recubrimiento de poliuretano terminado en cubierta",
         label: "Aplicación de chapopote",
+        className: "h-64 md:h-[280px]",
     },
     {
         src: "/trabajos/galeriaElastomerica.jpeg",
         alt: "Techo impermeabilizado con acabado blanco reflectivo",
         label: "Pintura elastomérica con malla reforzada",
+        className: "h-64 md:h-[280px]",
     },
     {
         src: "/trabajos/galeriaMantenimineto.jpeg",
         alt: "Mantenimiento preventivo",
         label: "Mantenimiento preventivo y sellado",
+        className: "h-64 md:h-[280px]",
     },
     {
         src: "/trabajos/galeriaNivelacion.jpeg",
         alt: "Representación de trabajo de impermeabilización en cubierta",
         label: "Nivelación de techos y lagunas",
+        className: "sm:col-span-2 lg:col-span-3 h-64 md:h-[320px]",
     },
 ];
 
 export default function LandingPage() {
     const currentYear = new Date().getFullYear();
-    const [showWhatsAppMenu, setShowWhatsAppMenu] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
     useEffect(() => {
@@ -194,303 +172,397 @@ export default function LandingPage() {
     }, []);
 
     return (
-        <main className="min-h-screen text-white">
-            <section className="relative overflow-hidden">
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-brand-blue/25 via-brand-blueDeep/40 to-ink-950" />
-                    <div className="animate-drift absolute -top-24 -left-16 h-80 w-80 rounded-full bg-brand-orange/20 blur-3xl" />
-                    <div className="animate-drift-slow absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-brand-blueSoft/25 blur-3xl" />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_transparent_0%,_var(--bg-ink)_85%)]" />
-                </div>
-                <div className="relative max-w-7xl mx-auto px-6 py-12 md:py-16 grid gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-center">
-                    <div className="space-y-7" data-aos="fade-right">
-                        <span className="eyebrow">
+        <main className="min-h-screen overflow-hidden bg-paper text-navy">
+            {/* HERO */}
+            <section id="inicio" className="bg-navy pb-20 text-white md:pb-24">
+                <div className="mx-auto flex max-w-7xl flex-col gap-14 px-5 pt-12 md:px-10 md:pt-14 lg:flex-row lg:items-center">
+                    <div className="flex min-w-0 flex-1 flex-col gap-7" data-aos="fade-right">
+                        <span className="inline-flex items-center gap-2 self-start rounded-full border border-navy-border px-3.5 py-2 text-[13px] font-semibold text-[#CFE0FF]">
+                            <span className="h-2 w-2 rounded-full bg-brand-orange" />
                             Hernández Impermeabilizaciones &amp; Poliuretano
                         </span>
-                        <h1 className="text-3xl md:text-5xl font-extrabold leading-[1.1] tracking-tight">
+                        <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-5xl xl:text-[56px]">
                             Impermeabilizamos superficies con materiales de{" "}
-                            <span className="bg-gradient-to-r from-brand-orange to-brand-orangeSoft bg-clip-text text-transparent">la más alta calidad</span> para proteger tu hogar o negocio.
+                            <span className="text-brand-orange">la más alta calidad</span> para proteger tu hogar o negocio.
                         </h1>
-                        <p className="text-lg text-slate-300/90 max-w-xl">
+                        <p className="max-w-xl text-lg leading-relaxed text-fog md:text-[19px]">
                             Eliminamos filtraciones, mejoramos el aislamiento térmico y protegemos tus instalaciones para climas extremos.
                         </p>
-
-                        <div className="flex flex-wrap gap-4">
-                            <a href="#contacto" className="btn-primary">
+                        <div className="flex flex-wrap gap-3">
+                            <a
+                                href="#contacto"
+                                className="inline-flex items-center gap-2.5 rounded-full bg-brand-orange px-7 py-4 font-bold text-navy transition hover:-translate-y-0.5 hover:brightness-105"
+                            >
                                 Agenda una visita
-                                <FaPhoneAlt />
+                                <FaPhoneAlt aria-hidden="true" />
                             </a>
-                            <a href="#servicios" className="btn-secondary">
+                            <a
+                                href="#servicios"
+                                className="rounded-full border border-[#3A4E78] px-7 py-4 font-semibold text-white transition hover:bg-white/5"
+                            >
                                 Ver servicios
                             </a>
                         </div>
-
-                        <div className="flex flex-wrap gap-4 pt-2">
-                            <div className="flex items-center gap-2">
-                                <FaCheckCircle className="text-brand-orange" />
-                                <span className="text-sm text-slate-300/90">Mano de obra especializada</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <FaLeaf className="text-brand-blueSoft" />
-                                <span className="text-sm text-slate-300/90">
-                  Materiales confiables con alto desempeño
-                </span>
-                            </div>
-                            <Link
-                                href="/seguridad"
-                                className="glass-panel inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold text-blue-100 hover:!border-brand-blueSoft/40 transition"
-                            >
-                                <FaShieldAlt className="text-brand-orange" />
-                                Validación antifraude disponible
-                            </Link>
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-navy-line pt-6">
+                            <span className="flex items-center gap-2 text-sm text-fog">
+                                <FaCheckCircle className="text-brand-orange" aria-hidden="true" />
+                                Mano de obra especializada
+                            </span>
+                            <span className="flex items-center gap-2 text-sm text-fog">
+                                <FaLeaf className="text-[#7FB0FF]" aria-hidden="true" />
+                                Materiales confiables con alto desempeño
+                            </span>
                         </div>
                     </div>
 
-                    <div data-aos="fade-left">
-                        <HeroCarousel />
+                    <div className="relative h-[460px] min-w-0 flex-1 sm:h-[600px]" data-aos="fade-left">
+                        <div className="absolute inset-0 overflow-hidden rounded-[32px] bg-[#1B2A4A] sm:left-[60px]">
+                            <Image
+                                src="/brand/aplicadorBodega.png"
+                                alt="Impermeabilización y pintura en bodega"
+                                fill
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                className="object-cover"
+                            />
+                        </div>
+                        <div className="absolute bottom-6 left-4 w-[230px] rounded-[20px] bg-white p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] sm:bottom-12 sm:left-0 sm:w-[250px]">
+                            <div className="relative h-36 w-full overflow-hidden rounded-xl sm:h-40">
+                                <Image
+                                    src="/trabajos/12mayopoluretano.jpeg"
+                                    alt="Impermeabilización profesional de techos"
+                                    fill
+                                    sizes="250px"
+                                    className="object-cover"
+                                />
+                            </div>
+                        </div>
+                        <Link
+                            href="/seguridad"
+                            className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-navy/85 px-3.5 py-2.5 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-navy sm:right-5 sm:top-5"
+                        >
+                            <FaShieldAlt className="text-brand-orange" aria-hidden="true" />
+                            Validación antifraude disponible
+                        </Link>
                     </div>
                 </div>
             </section>
 
-            <section id="servicios" className="max-w-6xl mx-auto px-6 py-20 md:py-24">
-                <div data-aos="fade-up" className="max-w-2xl mb-10">
-                    <h2 className="text-3xl md:text-4xl section-heading mb-4">Nuestros servicios</h2>
-                    <p className="text-slate-300/90 leading-relaxed">
+            {/* TICKER */}
+            <div className="overflow-hidden bg-brand-orange py-5 text-navy" aria-hidden="true">
+                <div className="animate-marquee flex w-max whitespace-nowrap font-display text-2xl font-bold tracking-tight md:text-[26px]">
+                    {[...tickerItems, ...tickerItems].map((item, i) => (
+                        <span key={`${item}-${i}`} className="flex items-center">
+                            <span className="px-6">{item}</span>
+                            <span>✦</span>
+                        </span>
+                    ))}
+                </div>
+            </div>
+
+            {/* SERVICIOS */}
+            <section id="servicios" className="mx-auto max-w-7xl px-5 pb-24 pt-24 md:px-10 md:pt-28">
+                <div className="mb-12 flex flex-wrap items-end justify-between gap-6" data-aos="fade-up">
+                    <h2 className="display-heading max-w-2xl text-4xl md:text-[52px]">Nuestros servicios</h2>
+                    <p className="max-w-xl text-[17px] leading-relaxed text-muted">
                         Cada proyecto se define según el tipo de superficie, nivel de exposición al clima y objetivo principal del
                         cliente: corregir filtraciones, reducir temperatura o extender la vida útil de la cubierta.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-5">
-                    {services.map((s, index) => (
-                        <div
-                            key={s.title}
-                            className="glass-card h-full rounded-2xl p-5 flex items-start gap-3"
-                            data-aos="zoom-in-up"
-                            data-aos-delay={index * 100}
-                        >
-                            <span className="icon-chip shrink-0 mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg">
-                                {s.icon}
-                            </span>
-                            <div className="min-w-0">
-                                <h3 className="text-lg font-semibold mb-1.5 leading-tight text-white">{s.title}</h3>
-                                <p className="text-slate-300/85 text-sm leading-relaxed">{s.detail}</p>
-                            </div>
+                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    <article
+                        className="lift group flex min-h-[560px] flex-col overflow-hidden rounded-[28px] bg-navy text-white md:row-span-2"
+                        data-aos="fade-up"
+                    >
+                        <div className="relative h-[260px] overflow-hidden">
+                            <Image
+                                src="/brand/pinturaPoli.png"
+                                alt="Poliuretano"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-cover transition duration-700 group-hover:scale-105"
+                            />
                         </div>
-                    ))}
+                        <div className="flex flex-1 flex-col gap-3.5 p-8">
+                            <span className="font-display text-sm text-mist">01</span>
+                            <h3 className="font-display text-3xl font-bold">{featuredService.title}</h3>
+                            <p className="text-[15px] leading-relaxed text-fog">{featuredService.detail}</p>
+                        </div>
+                    </article>
+
+                    {services.map((service, index) => {
+                        const Icon = service.icon;
+                        return (
+                            <article
+                                key={service.title}
+                                className="lift flex flex-col gap-3.5 rounded-[28px] border border-sand bg-white p-8"
+                                data-aos="fade-up"
+                                data-aos-delay={(index + 1) * 80}
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className="inline-flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-sky text-brand-blue">
+                                        <Icon className="text-2xl" aria-hidden="true" />
+                                    </span>
+                                    <span className="font-display text-sm text-[#6B7590]">
+                                        {String(index + 2).padStart(2, "0")}
+                                    </span>
+                                </div>
+                                <h3 className="font-display text-2xl font-bold">{service.title}</h3>
+                                <p className="text-[15px] leading-relaxed text-muted">{service.detail}</p>
+                            </article>
+                        );
+                    })}
+
+                    <article
+                        className="lift flex flex-col gap-3.5 rounded-[28px] bg-sky p-8 md:col-span-2 lg:col-span-3"
+                        data-aos="fade-up"
+                    >
+                        <div className="flex items-center gap-3">
+                            <span className="inline-flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-brand-blue text-white">
+                                <FaRulerCombined className="text-2xl" aria-hidden="true" />
+                            </span>
+                            <span className="font-display text-sm text-[#3D4C70]">06</span>
+                        </div>
+                        <h3 className="font-display text-2xl font-bold">{lastService.title}</h3>
+                        <p className="max-w-3xl text-[15px] leading-relaxed text-[#3D4C70]">{lastService.detail}</p>
+                    </article>
                 </div>
             </section>
 
-            <section id="impacto" className="border-y border-white/5 bg-white/[0.015]">
-                <div className="max-w-6xl mx-auto px-6 py-20 md:py-24">
-                    <div data-aos="fade-up" className="max-w-2xl mb-10">
-                        <h2 className="text-3xl md:text-4xl section-heading mb-3">Información que genera valor para tu decisión</h2>
-                        <p className="text-slate-300/90 leading-relaxed">
+            {/* VALOR */}
+            <section id="impacto" className="bg-navy text-white">
+                <div className="mx-auto flex max-w-7xl flex-col gap-16 px-5 py-24 md:px-10 md:py-28 lg:flex-row">
+                    <div className="flex flex-col gap-5 lg:w-[42%]" data-aos="fade-up">
+                        <h2 className="display-heading text-4xl md:text-[48px]">Información que genera valor para tu decisión</h2>
+                        <p className="max-w-md text-[17px] leading-relaxed text-fog">
                             Una solución diseñada que reduce los costos causados por la humedad, mejora el aislamiento térmico y asegura que tus operaciones no se detengan.
                         </p>
+                        <div className="relative mt-3 h-56 overflow-hidden rounded-3xl">
+                            <Image
+                                src="/trabajos/12mayopoluretano.jpeg"
+                                alt="Impermeabilización y pintura en bodega"
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 40vw"
+                                className="object-cover"
+                            />
+                        </div>
                     </div>
-                    <div className="grid gap-5 md:grid-cols-2">
-                        {valuePoints.map((item, i) => (
-                            <article
-                                key={item.detail}
-                                className="glass-card h-full rounded-2xl p-5 flex items-start gap-3"
-                                data-aos="fade-up"
-                                data-aos-delay={i * 90}
-                            >
-                                <span className="icon-chip shrink-0 mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg">
-                                    {item.icon}
-                                </span>
-                                <div className="min-w-0">
-                                    {item.title && (
-                                        <h3 className="text-base font-semibold mb-1 leading-tight text-white">{item.title}</h3>
-                                    )}
-                                    <p className="text-slate-300/85 text-sm leading-relaxed">{item.detail}</p>
+
+                    <div className="grid flex-1 content-start gap-4 sm:grid-cols-2">
+                        {valuePoints.map((item, i) => {
+                            const Icon = item.icon;
+                            return (
+                                <div
+                                    key={item.title}
+                                    className="flex flex-col gap-3 rounded-3xl bg-navy-card p-7"
+                                    data-aos="fade-up"
+                                    data-aos-delay={i * 90}
+                                >
+                                    <Icon className="text-[26px] text-[#7FB0FF]" aria-hidden="true" />
+                                    <h3 className="font-display text-[21px] font-bold">{item.title}</h3>
+                                    <p className="text-[15px] leading-relaxed text-fog">{item.detail}</p>
                                 </div>
-                            </article>
-                        ))}
+                            );
+                        })}
+
+                        <ul
+                            className="grid gap-x-7 gap-y-4 rounded-3xl bg-navy-card p-7 sm:col-span-2 md:grid-cols-2"
+                            data-aos="fade-up"
+                        >
+                            {benefits.map((benefit) => (
+                                <li key={benefit} className="flex items-start gap-3">
+                                    <FaCheck className="mt-1 shrink-0 text-brand-orange" aria-hidden="true" />
+                                    <span className="text-[15px] leading-normal text-[#E3EAF7]">{benefit}</span>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </section>
 
-            <section id="proceso" className="max-w-6xl mx-auto px-6 py-20 md:py-24">
-                <div data-aos="fade-up" className="max-w-2xl mb-8">
-                    <h2 className="text-3xl md:text-4xl section-heading mb-4">Nuestro proceso</h2>
-                    <p className="text-slate-300/90 leading-relaxed">
+            {/* PROCESO */}
+            <section id="proceso" className="mx-auto max-w-7xl px-5 pb-24 pt-24 md:px-10 md:pt-28">
+                <div className="mb-14 flex max-w-2xl flex-col gap-4" data-aos="fade-up">
+                    <h2 className="display-heading text-4xl md:text-[52px]">Nuestro proceso</h2>
+                    <p className="text-[17px] leading-relaxed text-muted">
                         Seguimos un proceso claro para que tengas visibilidad del trabajo, los tiempos y los resultados.
                     </p>
                 </div>
-
-                <ol className="grid gap-4 md:grid-cols-2">
-                    {steps.map((step, i) => (
-                        <li
-                            key={step}
-                            className="glass-card flex items-start gap-3 rounded-2xl p-5"
-                            data-aos="fade-up"
-                            data-aos-delay={i * 120}
-                        >
-              <span className="shrink-0 h-8 w-8 rounded-full bg-gradient-to-br from-brand-blue to-brand-blueDeep text-white ring-1 ring-white/10 flex items-center justify-center font-bold text-sm">
-                {i + 1}
-              </span>
-                            <span className="text-slate-300/90 text-sm leading-relaxed pt-1">{step}</span>
-                        </li>
-                    ))}
+                <ol className="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                    {steps.map((step, i) => {
+                        const isLast = i === steps.length - 1;
+                        return (
+                            <li
+                                key={step}
+                                className={`flex flex-col gap-4 border-t-[3px] pr-8 pt-6 ${isLast ? "border-brand-orange" : "border-navy"}`}
+                                data-aos="fade-up"
+                                data-aos-delay={i * 90}
+                            >
+                                <span
+                                    className={`font-display text-[44px] font-bold leading-none ${isLast ? "text-navy" : "text-brand-blue"}`}
+                                >
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
+                                <span className="text-[15px] leading-relaxed text-muted">{step}</span>
+                            </li>
+                        );
+                    })}
                 </ol>
             </section>
 
-            <section id="galeria" className="border-y border-white/5 bg-white/[0.015]">
-                <div className="max-w-6xl mx-auto px-6 py-20 md:py-24">
-                    <div data-aos="fade-up" className="max-w-2xl">
-                        <h2 className="text-3xl md:text-4xl section-heading mb-3">Galería de proyectos realizados</h2>
-                        <p className="text-slate-300/90 leading-relaxed mb-10">
-                            Conoce resultados reales de aplicación en campo. Cada imagen refleja acabados, protección y calidad
-                            de ejecución en diferentes tipos de superficies.
-                        </p>
-                    </div>
-
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-10">
-                        {projectGallery.map((photo, index) => (
-                            <button
-                                type="button"
-                                key={photo.src}
-                                onClick={() => setLightboxIndex(index)}
-                                className="glass-card group overflow-hidden rounded-2xl text-left"
-                                data-aos="zoom-in"
-                                data-aos-delay={index * 90}
-                            >
-                                <div className="relative h-52 w-full overflow-hidden">
-                                    <Image
-                                        src={photo.src}
-                                        alt={photo.alt}
-                                        fill
-                                        sizes="(max-width: 1024px) 100vw, 33vw"
-                                        className="object-cover transition duration-500 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-                                    <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink-950/60 text-white opacity-0 transition group-hover:opacity-100">
-                                        <FaExpand className="text-sm" />
-                                    </span>
-                                </div>
-                                <p className="border-t border-white/10 px-4 py-3 text-sm text-slate-300/90">{photo.label}</p>
-                            </button>
-                        ))}
-                    </div>
+            {/* GALERÍA */}
+            <section id="galeria" className="mx-auto max-w-7xl px-5 pb-24 pt-8 md:px-10 md:pb-28">
+                <div className="mb-10 flex flex-wrap items-end justify-between gap-6" data-aos="fade-up">
+                    <h2 className="display-heading max-w-xl text-4xl md:text-[52px]">Galería de proyectos realizados</h2>
+                    <p className="max-w-xl text-[17px] leading-relaxed text-muted">
+                        Conoce resultados reales de aplicación en campo. Cada imagen refleja acabados, protección y calidad
+                        de ejecución en diferentes tipos de superficies.
+                    </p>
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {projectGallery.map((photo, index) => (
+                        <button
+                            type="button"
+                            key={photo.src}
+                            onClick={() => setLightboxIndex(index)}
+                            aria-label={`Ampliar foto: ${photo.label}`}
+                            className={`group relative block overflow-hidden rounded-3xl bg-[#1B2A4A] text-left ${photo.className}`}
+                            data-aos="zoom-in"
+                            data-aos-delay={index * 70}
+                        >
+                            <Image
+                                src={photo.src}
+                                alt={photo.alt}
+                                fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                className="object-cover transition duration-700 group-hover:scale-105"
+                            />
+                            <span className="absolute bottom-5 left-5 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy">
+                                {photo.label}
+                            </span>
+                            <span className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy/70 text-white opacity-0 transition group-hover:opacity-100">
+                                <FaExpand className="text-sm" aria-hidden="true" />
+                            </span>
+                        </button>
+                    ))}
                 </div>
             </section>
 
-            <section id="contacto" className="border-t border-white/5">
-                <div className="max-w-4xl mx-auto px-6 py-20 md:py-24 text-center" data-aos="fade-up">
-                    <h2 className="text-3xl md:text-4xl section-heading">Contacto</h2>
-                    <p className="mt-3 text-slate-300/90 leading-relaxed">
-                        Convierte tu problema en una solución duradera.
-                        Te asesoramos sin compromiso y te damos una propuesta clara desde el primer contacto.
-                    </p>
-
-                    <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay={100}>
-                        <a href="mailto:impermeabilizaciones29@gmail.com" className="btn-primary">
+            {/* CONTACTO */}
+            <section id="contacto" className="mx-auto max-w-7xl px-5 pb-24 md:px-10 md:pb-28">
+                <div
+                    className="flex flex-col gap-12 rounded-[32px] bg-brand-blue p-8 text-white md:rounded-[40px] md:p-16 lg:flex-row"
+                    data-aos="fade-up"
+                >
+                    <div className="flex flex-1 flex-col gap-5">
+                        <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] md:text-[56px]">
+                            Contacto
+                        </h2>
+                        <p className="max-w-md text-[17px] leading-relaxed text-[#E3ECFF]">
+                            Convierte tu problema en una solución duradera.
+                            Te asesoramos sin compromiso y te damos una propuesta clara desde el primer contacto.
+                        </p>
+                        <a
+                            href="mailto:impermeabilizaciones29@gmail.com"
+                            className="self-start break-all rounded-full bg-white px-6 py-3.5 text-[15px] font-bold text-navy transition hover:-translate-y-0.5"
+                        >
                             impermeabilizaciones29@gmail.com
                         </a>
                     </div>
 
-                    <div className="mt-6 rounded-xl border border-amber-300/25 bg-amber-400/[0.06] p-4 text-left text-sm text-amber-100/90">
-                        <p>
-                            Aviso de prevención: nunca solicitamos NIP, contraseñas, códigos OTP ni pagos a cuentas no verificadas.
-                            Antes de transferir, valida datos desde la sección de <Link className="underline decoration-amber-300/50 underline-offset-2" href="/seguridad">seguridad</Link>.
-                        </p>
-                    </div>
-
-                    <div className="mt-10 grid w-full grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                    <div className="flex flex-1 flex-col gap-3">
                         <a
-                            href="https://share.google/Wz59zQhGrAETbPFYA"
+                            href={WHATSAPP_OPTION.href}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            className="glass-card group rounded-xl px-5 py-4"
-                            data-aos="fade-up"
-                            data-aos-delay={100}
+                            className="lift flex items-center gap-4 rounded-[20px] bg-white px-6 py-5 text-navy"
                         >
-                            <div className="flex items-start gap-3">
-                <span className="icon-chip mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg">
-                  <AiFillGoogleSquare className="text-2xl text-amber-300" />
-                </span>
-
-                                <div className="min-w-0">
-                                    <p className="text-sm text-white/60">Google</p>
-                                    <p className="mt-1 font-semibold text-white">Encuéntranos en Maps</p>
-                                    <p className="mt-1 text-xs text-white/50">Ubicación y reseñas</p>
-                                </div>
-                            </div>
+                            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[#DFF6E7] text-[#0E7A3A]">
+                                <AiOutlineWhatsApp className="text-[26px]" aria-hidden="true" />
+                            </span>
+                            <span className="flex flex-1 flex-col gap-0.5">
+                                <span className="text-[13px] text-muted">WhatsApp</span>
+                                <span className="text-lg font-bold">Solicita presupuesto</span>
+                                <span className="text-xs text-muted">{WHATSAPP_OPTION.label}</span>
+                            </span>
                         </a>
-                        <div className="relative" data-aos="fade-up" data-aos-delay={150}>
-                            <button
-                                type="button"
-                                onClick={() => setShowWhatsAppMenu((prev) => !prev)}
-                                className="glass-card group w-full rounded-xl px-5 py-4 !border-emerald-300/25 !bg-emerald-500/[0.07] hover:!bg-emerald-500/[0.12] hover:!border-emerald-300/40"
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            <a
+                                href="https://share.google/Wz59zQhGrAETbPFYA"
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                className="lift flex items-start gap-3 rounded-[20px] border border-[#4F86F0] bg-[#0A4FC6] px-5 py-4"
                             >
-                                <span className="flex items-start gap-3">
-                                    <span className="mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 border border-white/10 group-hover:bg-white/15 transition">
-                                        <AiOutlineWhatsApp className="text-2xl text-emerald-300" />
-                                    </span>
-                                    <span className="min-w-0 text-left">
-                                        <span className="text-sm text-emerald-100/70 block">WhatsApp</span>
-                                        <span className="mt-1 font-semibold text-emerald-100 block">Solicita presupuesto</span>
-                                        <span className="mt-1 text-xs text-emerald-100/60 block">Elige un número</span>
-                                    </span>
+                                <AiFillGoogleSquare className="mt-0.5 shrink-0 text-2xl text-amber-300" aria-hidden="true" />
+                                <span className="flex flex-col gap-1">
+                                    <span className="text-[13px] text-[#DCE8FF]">Google</span>
+                                    <span className="font-bold">Encuéntranos en Maps</span>
+                                    <span className="text-xs text-[#DCE8FF]">Ubicación y reseñas</span>
                                 </span>
-                            </button>
-                            {showWhatsAppMenu && (
-                                <div className="glass-panel absolute left-1/2 z-10 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-xl !bg-ink-900/95 shadow-card">
-                                    {whatsappOptions.map((option) => (
-                                        <a
-                                            key={option.label}
-                                            href={option.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer nofollow"
-                                            className="block px-4 py-3 text-sm text-white/90 hover:bg-white/10 transition"
-                                        >
-                                            Solicitar presupuesto: {option.label}
-                                        </a>
-                                    ))}
-                                </div>
-                            )}
+                            </a>
+                            <a
+                                href="https://www.facebook.com/profile.php?id=100064214340903&locale=af_ZA#"
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                className="lift flex items-start gap-3 rounded-[20px] border border-[#4F86F0] bg-[#0A4FC6] px-5 py-4"
+                            >
+                                <AiOutlineFacebook className="mt-0.5 shrink-0 text-2xl text-white" aria-hidden="true" />
+                                <span className="flex flex-col gap-1">
+                                    <span className="text-[13px] text-[#DCE8FF]">Facebook</span>
+                                    <span className="font-bold">Ver trabajos y reseñas</span>
+                                    <span className="text-xs text-[#DCE8FF]">Fotos de proyectos</span>
+                                </span>
+                            </a>
                         </div>
-                        <a
-                            href="https://www.facebook.com/profile.php?id=100064214340903&locale=af_ZA#"
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            className="glass-card group rounded-xl px-5 py-4"
-                            data-aos="fade-up"
-                            data-aos-delay={200}
-                        >
-                            <div className="flex items-start gap-3">
-                                <span className="icon-chip mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg">
-                                  <AiOutlineFacebook className="text-2xl text-sky-300" />
-                                </span>
-                                <div className="min-w-0">
-                                    <p className="text-sm text-white/60">Facebook</p>
-                                    <p className="mt-1 font-semibold text-white">Ver trabajos y reseñas</p>
-                                    <p className="mt-1 text-xs text-white/50">Fotos de proyectos</p>
-                                </div>
-                            </div>
-                        </a>
+                        <p className="mt-2 flex items-start gap-2.5 rounded-2xl bg-[#0A4FC6] px-4 py-3.5 text-[13px] leading-relaxed text-[#E3ECFF]">
+                            <FaShieldAlt className="mt-0.5 shrink-0" aria-hidden="true" />
+                            <span>
+                                Aviso de prevención: nunca solicitamos NIP, contraseñas, códigos OTP ni pagos a cuentas no verificadas.
+                                Antes de transferir, valida datos desde la sección de{" "}
+                                <Link href="/seguridad" className="text-white underline underline-offset-2">
+                                    seguridad
+                                </Link>
+                                .
+                            </span>
+                        </p>
                     </div>
                 </div>
             </section>
 
-            <footer className="border-t border-white/10">
-                <div className="max-w-6xl mx-auto px-6 py-6 text-center text-sm text-white/50">
-                    <p>
-                        © {currentYear} Hernández Impermeabilizaciones &amp; Poliuretano. Todos los derechos reservados.
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                        <Link href="/aviso-privacidad" className="rounded-full border border-white/15 px-3 py-1 hover:text-white hover:border-white/35 transition">Aviso de privacidad</Link>
-                        <Link href="/seguridad" className="rounded-full border border-white/15 px-3 py-1 hover:text-white hover:border-white/35 transition">Seguridad</Link>
+            {/* FOOTER */}
+            <footer className="bg-navy text-mist">
+                <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12 text-sm md:px-10">
+                    <div className="flex items-center gap-3">
+                        <Image
+                            src="/brand/techo2.png"
+                            alt=""
+                            width={48}
+                            height={32}
+                            className="h-8 w-12 rounded-lg bg-white object-contain p-[3px]"
+                        />
+                        <span>
+                            © {currentYear} Hernández Impermeabilizaciones &amp; Poliuretano. Todos los derechos reservados.
+                        </span>
+                    </div>
+                    <div className="flex gap-6">
+                        <Link href="/aviso-privacidad" className="text-[#DCE4F3] transition hover:text-white">
+                            Aviso de privacidad
+                        </Link>
+                        <Link href="/seguridad" className="text-[#DCE4F3] transition hover:text-white">
+                            Seguridad
+                        </Link>
                     </div>
                 </div>
             </footer>
 
             {lightboxIndex !== null && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/92 p-4 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-navy/95 p-4 backdrop-blur-sm"
                     onClick={() => setLightboxIndex(null)}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={projectGallery[lightboxIndex].label}
                 >
                     <button
                         type="button"
@@ -499,7 +571,7 @@ export default function LandingPage() {
                             setLightboxIndex(null);
                         }}
                         aria-label="Cerrar"
-                        className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+                        className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
                     >
                         <FaTimes />
                     </button>
@@ -535,7 +607,7 @@ export default function LandingPage() {
                                 className="rounded-xl object-contain"
                             />
                         </div>
-                        <p className="mt-3 text-center text-sm text-slate-300/90">{projectGallery[lightboxIndex].label}</p>
+                        <p className="mt-3 text-center text-sm text-fog">{projectGallery[lightboxIndex].label}</p>
                     </div>
                 </div>
             )}
